@@ -26,6 +26,8 @@
         <library artifact="org.apache.commons:commons-compress:1.21" name="org.apache.commons.compress"/>
         <library artifact="org.dom4j:dom4j:2.1.4" name="org.dom4j"/>
         <library artifact="jaxen:jaxen:1.1.6" name="jaxen"/>
+        <!-- Tests (src/test/java) -->
+        <library artifact="org.junit.jupiter:junit-jupiter-api:5.11.4" name="org.junit.jupiter.api"/>
         <!-- <library artifact="org.apache.maven.shared:maven-invoker:3.2.0"/> Not used -->
 
     </required-libraries>

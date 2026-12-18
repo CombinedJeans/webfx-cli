@@ -130,8 +130,30 @@ public final class DevJavaModuleInfoFile extends DevModuleFileImpl {
                     if (abstractModule != null && !abstractModule.isEmpty())
                         moduleName = projectModule.getRootModule().searchRegisteredModule(abstractModule).getName();
                 }
-                yield moduleName.replaceAll("[^a-zA-Z0-9_]", ".");
+                yield toJavaModuleName(moduleName);
             }
         };
+    }
+
+    // Java keywords (and literals) can't be used as a part of a module name
+    private static final java.util.Set<String> JAVA_KEYWORDS = java.util.Set.of(
+        "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char", "class", "const", "continue",
+        "default", "do", "double", "else", "enum", "extends", "final", "finally", "float", "for", "goto", "if",
+        "implements", "import", "instanceof", "int", "interface", "long", "native", "new", "package", "private",
+        "protected", "public", "return", "short", "static", "strictfp", "super", "switch", "synchronized", "this",
+        "throw", "throws", "transient", "try", "void", "volatile", "while", "true", "false", "null", "_");
+
+    /**
+     * Java module name for a module (artifact) name: characters other than letters, digits and _ become dots, and a
+     * part that is a Java keyword gets a trailing underscore (ex: my-app-native => my.app.native_), as the module-info
+     * wouldn't compile otherwise.
+     */
+    public static String toJavaModuleName(String moduleName) {
+        String[] parts = moduleName.replaceAll("[^a-zA-Z0-9_]", ".").split("\\.", -1);
+        for (int i = 0; i < parts.length; i++) {
+            if (JAVA_KEYWORDS.contains(parts[i]))
+                parts[i] = parts[i] + "_";
+        }
+        return String.join(".", parts);
     }
 }

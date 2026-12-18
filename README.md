@@ -25,6 +25,12 @@ More information is given in the WebFX [documentation][webfx-cli-docs], includin
 
 The WebFX CLI scans the entire application repository, together with possible library sources, to understand which packages belong to which modules. Use this information, it can then determine which modules a Java source file is using, just by detecting which packages it is using. Each time a Java file references a package that is not declared in its own module, the CLI will introduce a dependency to the external module that the package belongs to (it can be module within the application or within a library source).  
 
+## Java module names
+
+The Java module name in the generated `module-info.java` is derived from the Maven module name (`-` becomes `.`). A
+part that is a Java keyword gets a trailing `_`, because `module my.app.native` would not compile: the `-native` module
+created by `webfx create target -n` is named `my.app.native_` (see `DevJavaModuleInfoFile.toJavaModuleName` and its test).
+
 ## Known limitation
 
 The current Java source file analyser is a simple implementation based on regular expressions. It can only detect packages that are explicitly written in the Java source file (such as the ones listed in the imports, or in the code when using a fully qualified class name). However, where developers have used packages implicitly, the CLI currently cannot detect them. For example:
